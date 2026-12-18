@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PHOTO</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHOTO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#000,#f4f2f8);--mut:light-dark(#66646c,#a09ca8);--line:light-dark(#e6e3ec,#2e2c33);--soft:light-dark(#f7f5fc,#1c1a20);--ac:light-dark(#000,#f4f2f8);--on:light-dark(#fff,#000);--hi:#a58cc6;--en:'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input[type=text],input[type=search],input[type=date],input[type=number],select{font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 12px;width:100%}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar{max-width:900px;margin:auto;padding:12px 16px 10px;display:flex;align-items:center;gap:8px}
+h1{font:800 22px/1.1 var(--en);margin:0;flex:1;letter-spacing:.01em}
+h1 .lg{display:inline-flex;align-items:center;height:51px;margin-block:-2.5px;box-sizing:border-box;background:var(--bg);border-radius:999px;padding:0 29px;box-shadow:0 2px 10px #0000001f;font-size:23.5px}
+h1 .lg i{font-style:normal;color:var(--hi)}
+h1.in{font:700 17px/1.35 'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
+h1.in .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.back{display:inline-flex;align-items:center;gap:14px;font-size:14px;padding:0 8px 0 0;color:var(--ink);white-space:nowrap;margin-left:-4px}
+.btn{background:var(--ac);color:var(--on);border-radius:999px;padding:0 18px;font-weight:700;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer}
+.plus{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;flex:none}
+.ob{min-height:36px;border:1.5px solid var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:0 13px;white-space:nowrap}
+.ob.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.ob.ic{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;background:var(--ac);color:var(--on);border:0}
+.sbar{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:10px}
+.sbar select,.sbar input{border:0;background:light-dark(#efefef,#26262a);border-radius:12px;min-height:40px;height:40px;font-size:16px;width:100%}
+.ysel{position:relative}
+.ysel select{appearance:none;-webkit-appearance:none;padding:0 34px 0 14px;color:transparent}
+.ysel .yl{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:400;pointer-events:none;color:var(--ink)}
+.ysel::after{content:'';position:absolute;right:14px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.kw{position:relative}
+.kw svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none}
+.kw input{padding:0 12px 0 40px}
+.kw input::placeholder{color:light-dark(#aaa,#777);font-size:14px}
+</style>
+<header>
+  <div class="bar">
+    <button class="back hide" id="back" aria-label="一覧に戻る"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>戻る</span></button>
+    <h1 id="ttl"><span class="lg"><i>P</i>HOTO</span></h1>
+    <button class="ob ic hide" id="selBtn" aria-label="選択" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ob ic hide" id="editBtn" aria-label="編集"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></button>
+    <button class="btn plus" id="addBtn" aria-label="追加"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<style>
+main{max-width:900px;margin:auto;padding:6px 16px 130px}
+#home.hide~.bk{display:none}
+.bk{display:flex;justify-content:center;gap:18px;margin:36px 0 calc(28px + env(safe-area-inset-bottom))}
+.bk button{font-size:12px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 4px}
+.note{font-size:14px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0}
+.fl{display:grid;margin-top:10px;border-top:1.5px solid var(--line)}
+.fd{display:grid;gap:6px;text-align:left;padding:16px 0;border-bottom:1.5px solid var(--line);width:100%}
+.ln{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cat{width:112px;flex:none;white-space:nowrap;text-align:center;border-radius:999px;padding:2px 6px;font-size:13px;background:var(--k);color:#000}
+.dt{font:700 14px var(--en)}
+.cnt{margin-left:auto;font:700 12px var(--en);color:var(--mut)}
+.tt{font-size:15px;line-height:1.5;letter-spacing:.04em;overflow-wrap:anywhere}
+.pgn{display:flex;justify-content:center;align-items:center;gap:10px;margin:34px 0 10px}
+.pgn button{width:52px;height:52px;border-radius:50%;font:700 19px var(--en)}
+.pgn button.on{background:var(--ac);color:var(--on)}
+.pgn span{font:700 19px var(--en)}
+.frow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:-6px 0 16px}
+.frow .res{margin:0}
+.frel{margin:0;font:700 14px var(--en);color:var(--mut);letter-spacing:.03em}
+.ftitle{margin:14px 0 14px;font-size:21px;font-weight:700;line-height:1.4;letter-spacing:.03em;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fdate{background:#fff;color:#000}}
+.selrow{display:flex;align-items:center;gap:8px;min-height:34px}
+.selrow span{flex:1;font-size:14px;font-weight:600;white-space:nowrap}
+.selrow span b{font:700 18px var(--en);margin-right:2px}
+.selrow button{min-height:34px;padding:0 18px;border-radius:999px;background:var(--ac);color:var(--on);font-size:12px;font-weight:700;white-space:nowrap}
+.selrow button:disabled{opacity:.35}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:light-dark(#ececec,#2a2a2e);border-radius:999px}
+.tabs button{border-radius:999px;padding:0 6px;min-height:34px;font-size:12px;font-weight:700;color:light-dark(#999,#888);white-space:nowrap}
+.tabs button.on{background:var(--ac);color:var(--on)}
+.res{font-size:13px;margin:12px 0 6px}
+.res b{font-family:var(--en)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 15px;margin:32px 14px 0}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:grid;gap:14px;align-content:start}
+.card:nth-child(odd){--dx:-3px}.card:nth-child(even){--dx:3px}
+.card .nl{position:relative;left:var(--dx,0px)}
+.pic{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:0;background:none}
+.pic img{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--dx,0px)),-50%);box-sizing:border-box;max-width:104%;max-height:114%;box-shadow:0 6px 14px #0000002a;display:block}
+.pic.none .ph0{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--dx,0px)),-50%);height:112%;aspect-ratio:89/127;background:var(--soft);display:grid;place-content:center;font:700 13px var(--en);color:#999}
+.card.own .pic.none .ph0{color:#000}
+.pic .ck{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#0004;box-shadow:0 1px 3px #0006}
+.pic .ck{display:grid;place-items:center}.pic .ck svg{opacity:0}
+.card.picked .pic .ck{background:#000}.card.picked .pic .ck svg{opacity:1}
+.card.picked .pic img,.card.picked .pic.none .ph0{opacity:.6}
+.pic .dup{position:absolute;right:2px;top:2px;background:#000;color:#fff;font:700 12px var(--en);border-radius:999px;padding:1px 8px}
+.cap{text-align:left;padding:0;min-height:0;font-size:12px;font-weight:500;line-height:1.45;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nl{display:grid;gap:4px}
+.nl .cap{white-space:nowrap;-webkit-line-clamp:1;letter-spacing:.02em;font-size:12px;font-weight:400}
+.act{display:grid;grid-template-columns:minmax(0,1fr) 33px;gap:10px;margin-top:6px}
+.lab{min-height:33px;padding:0 8px;border-radius:999px;border:0;background:var(--bg);box-shadow:0 3px 12px #00000019;color:light-dark(#999,#888);font-size:12px;font-weight:400;letter-spacing:.02em;white-space:nowrap;position:relative}
+.lab.on{background:var(--ac);color:var(--on)}
+.act .hrt{min-height:33px;width:33px;border-radius:50%;background:var(--bg);padding:0}
+.hrt{color:#f2a3ba;display:grid;place-items:center;box-shadow:0 4px 12px #f4a9bf40!important}
+.hrt.on{color:#ef7a9c}
+.empty{text-align:center;padding:60px 16px;color:var(--mut)}
+.empty strong{display:block;color:var(--ink);font-size:21px;margin-bottom:6px}
+</style>
+<main>
+  <div id="note" class="note hide"></div>
+  <div id="homeTools">
+    <div class="sbar" style="margin-top:14px">
+      <label class="ysel"><span class="hide">発売年</span><span class="yl" id="yrL" aria-hidden="true">すべて</span><select id="yr"><option value="">すべて</option></select></label>
+      <label class="kw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="hide">キーワード</span><input type="search" id="q" placeholder="キーワードで探す"></label>
+    </div>
+  </div>
+  <div id="home"></div>
+  <div class="bk" id="bk"><button type="button" id="bkOut">バックアップを保存</button><button type="button" id="bkIn">バックアップを読み込む</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div>
+  <div id="folder" class="hide"></div>
+</main>
+
+
+<style>
+.dim{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet{border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:90vh;overflow:auto}
+@media(min-width:600px){.dim{align-items:center}.sheet{border-radius:18px}}
+.sheet h3{margin:0;font:800 22px var(--en);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet p{margin:0;color:var(--mut);font-size:14px}
+.sheet label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:4px}
+.seg button{border-radius:999px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--ac);color:var(--on)}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:44px;border:1.5px solid var(--ink);border-radius:999px;font-size:20px}
+.stp b{min-width:2em;text-align:center;font-size:18px}
+.sheet.fs{border:0;gap:16px;padding-top:12px;box-shadow:0 -6px 30px #0002}
+.sheet.fs::before{content:'';justify-self:center;width:40px;height:5px;border-radius:3px;background:var(--line)}
+.sheet.fs .fs-l{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.sheet.fs input{border:0;background:light-dark(#f2f2f2,#26262a);border-radius:12px;min-height:46px;font-size:16px;padding:0 14px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sheet.fs input::placeholder{color:light-dark(#b5b5b5,#666)}
+.fs-date{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.fs-sel{position:relative;display:block}
+.sheet.fs select{width:100%;border:0;background:light-dark(#f2f2f2,#26262a);border-radius:12px;min-height:46px;font-size:16px;padding:0 28px 0 14px;color:var(--ink);-webkit-appearance:none;appearance:none;font-family:inherit}
+.fs-sel::after{content:'';position:absolute;right:12px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:7px solid var(--mut);border-bottom:0;pointer-events:none}
+.ds-h{font:700 18px var(--en)!important;margin-top:4px!important}
+.ds-p{font-size:14px!important;line-height:1.6;margin-top:-6px!important}
+.ds-go{background:#d92d20!important;color:#fff!important}
+.ds-c{min-height:44px;font-size:15px;font-weight:600;color:var(--mut);margin-top:-8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.sheet .tiles>*{cursor:pointer;background:var(--bg);box-shadow:0 4px 14px #0000001c;border-radius:16px;padding:18px 4px 14px;display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.tiles>* span{width:48px;height:48px;border-radius:50%;background:light-dark(#f4f4f4,#26262a);display:grid;place-items:center}
+.tiles .red{color:#d92d20}
+.tiles .red span{background:light-dark(#fdecea,#3a1f1d)}
+.is-h{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.is-h b{font:600 18px var(--en)}
+.is-nv{display:flex;gap:8px}
+.is-nv button{width:36px;min-height:36px;border-radius:50%;background:light-dark(#efefef,#26262a);display:grid;place-items:center;padding:0}
+.is-nv button:disabled{opacity:.3}
+.is-pic{background:none;height:min(46vh,340px);display:flex;align-items:center;justify-content:center;padding:4px 0;overflow:hidden}
+.is-pic img{max-width:100%;max-height:calc(min(46vh,340px) - 32px);display:block;box-shadow:0 6px 14px #0000002a}
+.is-pic span{height:80%;aspect-ratio:89/127;background:var(--bg);display:grid;place-content:center;font:700 13px var(--en);color:#999}
+.is-mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.is-mem button{min-height:36px;border-radius:999px;background:light-dark(#f1f1f1,#26262a);font-size:13px;font-weight:500;color:light-dark(#999,#777);white-space:nowrap;padding:0 4px}
+.is-mem button.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:600}
+.is-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:10px;align-items:center}
+.sheet .is-img{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:light-dark(#555,#bbb);display:grid;place-items:center;cursor:pointer;margin:0}
+.is-own{min-height:46px;border-radius:999px;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:light-dark(#999,#888);font-size:14px;font-weight:600;letter-spacing:.02em}
+.is-own.on{background:var(--ac);color:var(--on)}
+.is-fav{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 12px #f4a9bf40;color:#f2a3ba;display:grid;place-items:center;padding:0}
+.is-fav.on{color:#ef7a9c}
+.fs-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fs-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#efefef,#26262a);border-radius:999px;padding:3px}
+.fs-seg button{min-height:38px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.fs-seg button.on{background:var(--ac);color:var(--on)}
+.fs-pv{font:500 13px var(--en)!important;color:var(--mut);margin:-6px 0 0!important}
+.fs-pv:empty{display:none}
+.fs-pv.err{color:#d92d20}
+.fs-go{min-height:50px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:700;font-size:15px;margin-top:4px}
+</style>
+<div class="dim hide" id="dim"><form class="sheet" id="sheet"></form></div>
+<input type="file" id="oneFile" accept="image/*" class="hide">
+<input type="file" id="manyFile" accept="image/*" multiple class="hide">
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KINDS=[['写真','#dce9f2'],['ミニフォト','#e3dcf2'],['ましかくフォト','#f8dbe6']];
+const MEM=['ジェシー','京本大我','松村北斗','髙地優吾','森本慎太郎','田中樹'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>s?s.split('-').map((x,i)=>i?+x:x).join('.'):'';
+let folders=[],items={},store=null,st={q:'',fi:(()=>{try{return localStorage.getItem('stp-fi')||'all'}catch(e){return'all'}})()},sel=false,picked=new Set();
+const iid=(f,n)=>f+'_'+n;
+const item=(f,n)=>items[iid(f,n)]||{id:iid(f,n),folder:f,no:n,owned:false,members:[]};
+const cur=()=>{const m=location.hash.match(/^#f-([a-z0-9]+)$/);return m&&folders.find(f=>f.id===m[1])};
+const stat=f=>{let o=0;for(let n=1;n<=f.total;n++)if(items[iid(f.id,n)]?.owned)o++;return{o}};
+
+/* ---------- 画像 ---------- */
+async function loadImg(file){try{return await createImageBitmap(file)}catch(e){}
+  return await new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src=URL.createObjectURL(file)})}
+function toJpeg(img,max,q){const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function prep(f){const img=await loadImg(f);return Promise.all([toJpeg(img,2048,.86),toJpeg(img,400,.8)])}
+
+/* ---------- 保存 ---------- */
+const IDB=(()=>{let p;const open=()=>p??=new Promise((ok,ng)=>{const r=indexedDB.open('stphoto',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)});
+  const tx=async(mode,fn)=>{const d=await open();return new Promise((ok,ng)=>{const t=d.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>ok(r?.result);t.onerror=()=>ng(t.error)})};
+  return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+const localUrls={};
+async function putLocalImg(it,full,thumb){await IDB.set('img:'+it.id,{full,thumb});it.localImg=true;localUrls[it.id]={full:URL.createObjectURL(full),thumb:URL.createObjectURL(thumb)};Object.assign(it,localUrls[it.id])}
+async function loadLocalImgs(){for(const it of Object.values(items))if(it.localImg&&!it.fullId&&!localUrls[it.id]){try{const v=await IDB.get('img:'+it.id);if(v){localUrls[it.id]={full:URL.createObjectURL(v.full),thumb:URL.createObjectURL(v.thumb)};Object.assign(it,localUrls[it.id])}}catch(e){}}render()}
+const strip=o=>{const x={...o};delete x.full;delete x.thumb;delete x.bought;delete x.qty;delete x.memo;return x};
+async function localStore(){
+  let ok=true;try{folders=(await IDB.get('folders'))||[];items=(await IDB.get('items'))||{}}catch(e){ok=false}
+  const persist=async()=>{if(!ok)return;try{const c={};for(const k in items)c[k]=strip(items[k]);await IDB.set('folders',folders);await IDB.set('items',c)}catch(e){}};
+  const s={local:true,keeps:ok,
+    async saveFolder(f){const i=folders.findIndex(x=>x.id===f.id);i<0?folders.push(f):folders[i]=f;render();await persist()},
+    async delFolder(f){folders=folders.filter(x=>x.id!==f.id);for(const k in items)if(items[k].folder===f.id){if(ok)try{await IDB.del('img:'+k)}catch(e){}delete items[k]}render();await persist()},
+    async saveItem(it){items[it.id]=it;render();await persist()},
+    async setImg(it,full,thumb){if(ok)await putLocalImg(it,full,thumb);else{it.full=URL.createObjectURL(full);it.thumb=URL.createObjectURL(thumb)}await s.saveItem(it)}};
+  if(ok)loadLocalImgs();
+  return s;
+}
+function note(t){$('note').textContent=t;$('note').classList.toggle('hide',!t)}
+
+/* ---------- 一覧 ---------- */
+function renderHome(){
+  const all=folders.map(f=>({f,...stat(f)}));
+  const years=[...new Set(all.map(x=>(x.f.release||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  if(st.y&&!years.includes(st.y))st.y='';
+  $('yr').innerHTML='<option value="">すべて</option>'+years.map(y=>`<option value="${y}"${st.y===y?' selected':''}>${y}年</option>`).join('');
+  $('yrL').textContent=st.y?st.y+'年':'すべて';
+  const q=st.q.trim().toLowerCase();
+  const v=all.filter(x=>(!st.y||(x.f.release||'').startsWith(st.y))&&(!q||x.f.title.toLowerCase().includes(q)))
+    .sort((a,b)=>(b.f.release||'').localeCompare(a.f.release||'')||b.f.added-a.f.added);
+  if(!folders.length){$('home').innerHTML='';return}
+  const PER=15,pages=Math.max(1,Math.ceil(v.length/PER));st.pg=Math.min(st.pg||1,pages);
+  const pg=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-st.pg)<=1)pg.push(i);else if(pg[pg.length-1]!=='…')pg.push('…');
+  $('home').innerHTML=
+    (v.length?`<div class="fl">${v.slice((st.pg-1)*PER,st.pg*PER).map(x=>{const f=x.f;
+      return `<button class="fd" data-f="${esc(f.id)}"><span class="ln"><span class="cat" style="--k:${(KINDS.find(k=>k[0]===(f.kind||'写真'))||KINDS[0])[1]}">${esc(f.kind||'写真')}</span><span class="dt">${f.release?fmt(f.release):'発売日未設定'}</span><span class="cnt">${x.o} / ${f.total}</span></span><span class="tt">${esc(f.title)}</span></button>`}).join('')}</div>`+
+      (pages>1?`<div class="pgn">${pg.map(i=>i==='…'?'<span>…</span>':`<button data-pg="${i}" class="${i===st.pg?'on':''}">${i}</button>`).join('')}</div>`:''):'<p class="empty">該当するものはありません</p>');
+}
+
+/* ---------- フォルダ内 ---------- */
+const preL=p=>p?(/[-‐−–－ー_\s]$/.test(p)?p:p+'-'):'';
+const noL=(f,n)=>f.start||f.prefix?`${preL(f.prefix)}${String((f.start||1)+n-1).padStart(f.pad||0,'0')}`:String(n);
+function alignTall(){
+  document.querySelectorAll('#folder .card').forEach(c=>{
+    const pic=c.querySelector('.pic'),cap=c.querySelector('.cap'),act=c.querySelector('.act');
+    if(cap)cap.style.transform='';
+    const ck=c.querySelector('.pic .ck'),ph=c.querySelector('.pic img')||c.querySelector('.pic.none .ph0');
+    if(ck&&ph&&pic){const p0=pic.getBoundingClientRect(),r=ph.getBoundingClientRect();if(r.width){ck.style.left=(r.right-p0.left-6-ck.offsetWidth)+'px';ck.style.top=(r.top-p0.top+6)+'px'}}
+    if(!pic||!act)return;
+    const pr=pic.getBoundingClientRect(),ib=pr.top+pr.height*(0.5+0.57),ct=cap.getBoundingClientRect().top,cb=cap.getBoundingClientRect().bottom,bt=act.getBoundingClientRect().top;
+    const d=((bt-cb)-(ct-ib))/2;
+    if(Math.abs(d)>.5)cap.style.transform=`translateY(${d.toFixed(1)}px)`;
+  });
+}
+function renderFolder(f){
+  const {o}=stat(f);
+  $('ttl').className='';$('ttl').innerHTML='';
+  const tabs=[['all','すべて'],['juri','絞り込み'],['fav','お気に入り']];
+  const J='田中樹',hasJ=it=>(it.members||[]).includes(J);
+  let jt=0,jo=0;for(let i=1;i<=f.total;i++){const it=item(f.id,i);if(hasJ(it)){jt++;if(it.owned)jo++}}
+  if(!['all','juri','fav'].includes(st.fi))st.fi='all';
+  let cards='',shown=0;
+  for(let n=1;n<=f.total;n++){
+    const it=item(f.id,n),L=noL(f,n);
+    if(st.fi==='fav'&&!it.fav||st.fi==='juri'&&!hasJ(it))continue;
+    shown++;
+    cards+=`<div class="card${it.owned?' own':''}${picked.has(n)?' picked':''}" data-n="${n}">
+      <button class="pic${it.thumb?'':' none'}" data-a="open" aria-label="No.${esc(L)}の詳細">${it.thumb?`<img src="${esc(it.thumb)}" loading="lazy" alt="">`:`<span class="ph0">No.${esc(L)}</span>`}${sel?'<span class="ck"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}${it.owned&&(it.qty||1)>1?`<span class="dup">×${it.qty}</span>`:''}</button>
+      <span class="nl"><button class="cap" data-a="open">【No.${esc(L)}】</button><span class="act"><button class="lab${it.owned?' on':''}" data-a="toggle" aria-pressed="${!!it.owned}">${it.owned?'所持':'未所持'}</button><button class="hrt${it.fav?' on':''}" data-a="fav" aria-label="お気に入り" aria-pressed="${!!it.fav}"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.6 7.1 4.6c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3 4.3 6.3-1.6 4.8-9.2 9.4-9.2 9.4z" fill="${it.fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button></span></span>
+    </div>`;
+  }
+  $('folder').innerHTML=`<div class="ftitle">${esc(f.title)}</div>
+    <div class="frow"><span class="frel">${f.release?fmt(f.release):'発売日未設定'}</span><span class="res">${st.fi==='juri'?`所持：<b>${jo}</b> / ${jt}`:`所持：<b>${o}</b> / ${f.total}`}</span></div>
+    ${sel?`<div class="selrow"><span><b>${picked.size}</b>枚選択中</span><button data-bk="own"${picked.size?'':' disabled'}>所持</button><button data-bk="not"${picked.size?'':' disabled'}>未所持</button></div>`:`<div class="tabs">${tabs.map(([k,l])=>`<button class="${st.fi===k?'on':''}" data-fi="${k}">${l}</button>`).join('')}</div>`}
+    <div class="cards">${cards||(st.fi==='juri'&&!jt?'<p class="empty" style="grid-column:1/-1">該当の写真がありません。</p>':'<p class="empty" style="grid-column:1/-1">該当の写真がありません。</p>')}</div>`;
+  requestAnimationFrame(alignTall);
+}
+
+function render(){
+  const f=cur();
+  if(location.hash&&!f&&folders.length&&store)history.replaceState(null,'',location.pathname+location.search);
+  $('home').classList.toggle('hide',!!f);$('folder').classList.toggle('hide',!f);$('homeTools').classList.toggle('hide',!!f||!folders.length);
+  $('back').classList.toggle('hide',!f);$('selBtn').classList.toggle('hide',!f);$('editBtn').classList.toggle('hide',!f);$('addBtn').classList.toggle('hide',!!f);
+  if(f)renderFolder(f);else{$('ttl').className='';$('ttl').innerHTML='<span class="lg"><i>P</i>HOTO</span>';renderHome()}
+  if(openNo&&f&&!$('dim').classList.contains('hide'))itemSheet(f,openNo,true);
+}
+
+/* ---------- シート ---------- */
+let openNo=null;
+function sheet(html,onGo,cls){$('sheet').className='sheet'+(cls?' '+cls:'');$('sheet').innerHTML=html;$('dim').classList.remove('hide');
+  $('sheet').onsubmit=e=>{e.preventDefault();const v=e.submitter?.value??'go';if(v==='cancel')return closeSheet();if(onGo(v)!==false)closeSheet()}}
+function closeSheet(){$('dim').classList.add('hide');$('sheet').innerHTML='';openNo=null}
+const relV=()=>{const y=$('fDy').value,m=$('fDm').value,d=$('fDd').value;return y&&m&&d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
+function folderSheet(f){
+  const e=!!f,kind=f?.kind||'写真';
+  sheet(`<label class="fs-l">タイトル<input type="text" id="fT" value="${esc(f?.title||'')}"></label>
+    <div class="fs-l">種類<div class="fs-seg" id="fK" data-v="${esc(kind)}">${KINDS.map(([k])=>`<button type="button" data-k="${k}" class="${kind===k?'on':''}">${k}</button>`).join('')}</div></div>
+    <div class="fs-l">発売日<div class="fs-date"><label class="fs-sel"><select id="fDy" aria-label="年"></select></label><label class="fs-sel"><select id="fDm" aria-label="月"></select></label><label class="fs-sel"><select id="fDd" aria-label="日"></select></label></div></div>
+    <label class="fs-l">枚数<input type="number" id="fN" inputmode="numeric" min="1" max="500" value="${f?.total||''}"></label>
+    <div class="fs-2"><label class="fs-l">No.の頭<input type="text" id="fP" value="${esc(f?.prefix||'')}"></label><label class="fs-l">最初の番号<input type="text" id="fS" inputmode="numeric" value="${f?.start?String(f.start).padStart(f.pad||0,'0'):''}"></label></div>
+    <p class="fs-pv" id="fPv"></p>
+    <button class="fs-go">${e?'保存':'作成'}</button>
+    <button value="cancel" class="ds-c">やめる</button>`,
+  v=>{if(v==='del'){delSheet(f);return false}
+    const title=$('fT').value.trim(),total=Math.min(500,Math.max(1,parseInt($('fN').value)||0));
+    if(!title||!parseInt($('fN').value)){$('fPv').textContent='タイトルと枚数を入れてください。';$('fPv').classList.add('err');return false}
+    const nf={...(f||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),added:Date.now()}),title,kind:$('fK').dataset.v,release:relV(),total,prefix:$('fP').value.trim(),start:parseInt($('fS').value,10)||0,pad:/^0\d/.test($('fS').value.trim())?$('fS').value.trim().length:0};
+    store.saveFolder(nf);note('');if(!e)location.hash='f-'+nf.id},'fs');
+  const pv=()=>{const p=$('fP').value.trim(),st=$('fS').value.trim(),n=parseInt($('fN').value)||0,tmp={prefix:p,start:parseInt(st,10)||0,pad:/^0\d/.test(st)?st.length:0};
+    $('fPv').classList.remove('err');$('fPv').textContent='';};
+  ['fP','fS','fN'].forEach(i=>$(i).addEventListener('input',pv));pv();
+  {const [ry,rm,rd]=(f?.release||(e?'':today())).split('-').map(Number),cy=new Date().getFullYear(),opt=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
+   $('fDy').innerHTML=opt('','',!ry)+Array.from({length:cy+2-2020},(_,i)=>cy+1-i).map(y=>opt(y,y+'年',y===ry)).join('');
+   $('fDm').innerHTML=opt('','',!rm)+Array.from({length:12},(_,i)=>opt(i+1,(i+1)+'月',i+1===rm)).join('');
+   const days=()=>{const y=+$('fDy').value||2024,mo=+$('fDm').value||1,n=new Date(y,mo,0).getDate(),cur=+$('fDd').value||rd||0;$('fDd').innerHTML=opt('','',!cur)+Array.from({length:n},(_,i)=>opt(i+1,(i+1)+'日',i+1===Math.min(cur,n))).join('')};
+   days();$('fDy').onchange=days;$('fDm').onchange=days;}
+  $('fK').onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;$('fK').dataset.v=b.dataset.k;$('fK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  if(!e)setTimeout(()=>$('fT').focus(),50);
+}
+function delSheet(f){
+  sheet(`<h3 class="ds-h">削除しますか？</h3><p class="ds-p">「${esc(f.title)}」と、中の所持記録・画像がすべて消え、元に戻せません。</p>
+    <button class="fs-go ds-go">削除する</button><button value="cancel" class="ds-c">やめる</button>`,
+  ()=>{store.delFolder(f);location.hash=''},'fs');
+}
+function itemSheet(f,n,keep){
+  openNo=n;const it={...item(f.id,n),members:[...(item(f.id,n).members||[])]};
+  const save=o=>store.saveItem({...it,...o});
+  sheet(`<div class="is-h"><b>【No.${esc(noL(f,n))}】</b><span class="is-nv"><button type="button" id="iPrev" aria-label="前のNo."${n<=1?' disabled':''}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="iNext" aria-label="次のNo."${n>=f.total?' disabled':''}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+    <div class="is-pic">${it.full?`<img src="${esc(it.full)}" alt="">`:`<span>No.${esc(noL(f,n))}</span>`}</div>
+    <div class="is-row"><button type="button" id="iOwn" class="is-own${it.owned?' on':''}" aria-pressed="${!!it.owned}">${it.owned?'所持':'未所持'}</button><button type="button" id="iFav" class="is-fav${it.fav?' on':''}" aria-label="お気に入り" aria-pressed="${!!it.fav}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.6 7.1 4.6c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3 4.3 6.3-1.6 4.8-9.2 9.4-9.2 9.4z" fill="${it.fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button><label class="is-img" for="oneFile" aria-label="${it.full?'画像を変える':'画像を追加'}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></label></div>
+    <div class="fs-l"><div class="is-mem" id="iMem">${MEM.map(m=>`<button type="button" data-m="${m}" class="${it.members.includes(m)?'on':''}">${m}</button>`).join('')}</div></div>
+    <button value="cancel" class="ds-c">閉じる</button>`,()=>{},'fs');
+  $('iOwn').onclick=()=>save({owned:!it.owned});
+  $('iFav').onclick=()=>save({fav:!it.fav});
+  $('iMem').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m)return;save({members:it.members.includes(m)?it.members.filter(x=>x!==m):MEM.filter(x=>x===m||it.members.includes(x))})};
+  $('iPrev').onclick=()=>n>1&&itemSheet(f,n-1);$('iNext').onclick=()=>n<f.total&&itemSheet(f,n+1);
+}
+function menuSheet(f){
+  sheet(`<div class="tiles">
+      <button value="edit"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>編集</button>
+      <label for="manyFile" class="tl"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>画像を追加</label>
+      <button value="del" class="red"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>削除</button>
+    </div>
+    <button value="cancel" class="ds-c">やめる</button>`,
+  v=>{closeSheet();if(v==='edit')folderSheet(f);if(v==='del')delSheet(f);return false},'fs');
+}
+const ICK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',IXX='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function endSel(){sel=false;picked.clear();$('selBtn').classList.remove('on');$('selBtn').setAttribute('aria-pressed','false');$('selBtn').innerHTML=ICK;$('selBtn').setAttribute('aria-label','選択');render()}
+
+/* ---------- イベント ---------- */
+$('addBtn').onclick=()=>folderSheet(null);
+$('editBtn').onclick=()=>{const f=cur();if(f)menuSheet(f)};
+$('back').onclick=()=>{endSel();location.hash=''};
+addEventListener('hashchange',()=>{sel=false;picked.clear();closeSheet();scrollTo(0,0);render()});
+$('q').oninput=e=>{st.q=e.target.value;st.pg=1;render()};
+$('yr').onchange=e=>{st.y=e.target.value;st.pg=1;render()};
+$('home').onclick=e=>{const b=e.target.closest('[data-f],[data-pg]');if(!b)return;if(b.dataset.f)return location.hash='f-'+b.dataset.f;if(b.dataset.pg){st.pg=+b.dataset.pg;scrollTo(0,0)}render()};
+$('selBtn').onclick=()=>{if(sel)return endSel();sel=true;$('selBtn').classList.add('on');$('selBtn').setAttribute('aria-pressed','true');$('selBtn').innerHTML=IXX;$('selBtn').setAttribute('aria-label','選択をやめる');render()};
+$('folder').addEventListener('load',e=>{if(e.target.tagName==='IMG')alignTall()},true);
+addEventListener('resize',()=>requestAnimationFrame(alignTall));
+$('folder').onclick=e=>{const bk=e.target.closest('[data-bk]');if(bk){bulkSet(bk.dataset.bk==='own');return}const t=e.target.closest('[data-fi]');if(t){st.fi=t.dataset.fi;try{localStorage.setItem('stp-fi',st.fi)}catch(err){}render();return}const b=e.target.closest('[data-a]'),r=e.target.closest('.card'),f=cur();if(!b||!r||!f)return;const n=+r.dataset.n,a=b.dataset.a;
+  if(sel){picked.has(n)?picked.delete(n):picked.add(n);render();return}
+  if(a==='open')itemSheet(f,n);
+  if(a==='fav'){const it=item(f.id,n);store.saveItem({...it,fav:!it.fav});return}
+  if(a==='toggle'){const it=item(f.id,n);store.saveItem({...it,owned:!it.owned})}};
+function bulkSet(own){const f=cur();if(!f||!picked.size)return;picked.forEach(n=>{const it=item(f.id,n);if(!!it.owned!==own)store.saveItem({...it,owned:own})});endSel()}
+$('oneFile').onchange=async e=>{const file=e.target.files[0],f=cur(),n=openNo;e.target.value='';if(!file||!f||!n)return;
+  try{const [full,thumb]=await prep(file);await store.setImg({...item(f.id,n)},full,thumb)}catch(err){note('画像を読み込めませんでした。')}};
+$('manyFile').onchange=async e=>{closeSheet();const files=[...e.target.files],f=cur();e.target.value='';if(!files.length||!f)return;
+  const free=[];for(let n=1;n<=f.total;n++)if(!item(f.id,n).thumb)free.push(n);
+  let i=0;for(const file of files.slice(0,free.length)){note(`画像を追加中 ${i+1} / ${Math.min(files.length,free.length)}…`);
+    try{const [full,thumb]=await prep(file);await store.setImg({...item(f.id,free[i])},full,thumb)}catch(err){}i++}
+  if(files.length>free.length)note(`${free.length}枚追加しました。画像のないNo.が足りず、${files.length-free.length}枚は入れていません。`);
+  setTimeout(()=>note(''),6000)};
+$('dim').onclick=e=>{if(e.target===$('dim'))closeSheet()};
+
+/* ---------- バックアップ ---------- */
+const b2u=b=>new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ng(r.error);r.readAsDataURL(b)});
+const u2b=u=>fetch(u).then(r=>r.blob());
+$('bkOut').onclick=async()=>{
+  try{const its={},imgs={};for(const k in items){its[k]=strip(items[k]);if(items[k].localImg){const v=await IDB.get('img:'+k);if(v)imgs[k]={full:await b2u(v.full),thumb:await b2u(v.thumb)}}}
+    const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const file=new File([JSON.stringify({app:'stphoto',v:1,folders,items:its,imgs})],`PHOTO-backup-${ds}.json`,{type:'application/json'});
+    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  }catch(e){note('バックアップを作れませんでした。')}};
+$('bkIn').onclick=()=>$('bkFile').click();
+$('bkFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{const d=JSON.parse(await file.text());if(d.app!=='stphoto'||!Array.isArray(d.folders))throw 0;
+    if(!confirm('バックアップを読み込みます。いまこの端末にある内容は、バックアップの内容に置き換わります。よろしいですか？'))return;
+    for(const k in items)if(items[k].localImg)try{await IDB.del('img:'+k)}catch(e){}
+    const its=d.items||{};for(const k in its){const m=d.imgs?.[k];its[k].localImg=false;delete its[k].fullId;delete its[k].thumbId;
+      if(m){await IDB.set('img:'+k,{full:await u2b(m.full),thumb:await u2b(m.thumb)});its[k].localImg=true}}
+    await IDB.set('folders',d.folders);await IDB.set('items',its);location.hash='';location.reload();
+  }catch(err){note('このファイルは読み込めませんでした。')}};
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- 起動 ---------- */
+render();
+(async()=>{
+  try{navigator.storage?.persist?.()}catch(e){}
+  store=await localStore();
+  if(!store.keeps)note('いまは保存が使えないため、登録した内容はこの画面を閉じると消えます。');
+  render();
+})();
+}
+</script>
+</body>
+</html>
