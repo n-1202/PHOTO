@@ -18,6 +18,7 @@
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#111);--ink:light-dark(#000,#f4f2f8);--mut:light-dark(#66646c,#a09ca8);--line:light-dark(#e6e3ec,#2e2c33);--soft:light-dark(#f7f5fc,#1c1a20);--ac:light-dark(#000,#f4f2f8);--on:light-dark(#fff,#000);--hi:#a58cc6;--en:'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
 :root,:root[data-theme=dark]{color-scheme:light}
+html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -295,13 +296,16 @@ function renderFolder(f){
       <span class="nl"><button class="cap" data-a="open">【No.${esc(L)}】</button><span class="act"><button class="lab${it.owned?' on':''}" data-a="toggle" aria-pressed="${!!it.owned}">${it.owned?'所持':'未所持'}</button><button class="hrt${it.fav?' on':''}" data-a="fav" aria-label="お気に入り" aria-pressed="${!!it.fav}"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.6 7.1 4.6c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3 4.3 6.3-1.6 4.8-9.2 9.4-9.2 9.4z" fill="${it.fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button></span></span>
     </div>`;
   }
+  const keep={};$('folder').querySelectorAll('.pic img').forEach(i=>{if(i.complete)keep[i.getAttribute('src')]=i});
   $('folder').innerHTML=`<div class="ftitle">${esc(f.title)}</div>
     <div class="frow"><span class="frel">${f.release?fmt(f.release):'発売日未設定'}</span><span class="res">${st.fi==='juri'?`所持：<b>${jo}</b> / ${jt}`:`所持：<b>${o}</b> / ${f.total}`}</span></div>
-    ${sel?`<div class="selrow"><span><b>${picked.size}</b>枚選択中</span>${(()=>{const ao=picked.size&&[...picked].every(n=>item(f.id,n).owned);return `<button data-bk="tog" class="tog${ao?' on':''}" aria-pressed="${!!ao}"${picked.size?'':' disabled'}>${ao?'所持':'未所持'}</button>`})()}<button data-bk="mem" class="mb"${picked.size?'':' disabled'}>メンバー</button></div>`:`<div class="tabs">${tabs.map(([k,l])=>`<button class="${st.fi===k?'on':''}" data-fi="${k}">${l}</button>`).join('')}</div>`}
+    ${sel?selRow(f):`<div class="tabs">${tabs.map(([k,l])=>`<button class="${st.fi===k?'on':''}" data-fi="${k}">${l}</button>`).join('')}</div>`}
     <div class="cards">${cards||(st.fi==='juri'&&!jt?'<p class="empty" style="grid-column:1/-1">該当の写真がありません。</p>':'<p class="empty" style="grid-column:1/-1">該当の写真がありません。</p>')}</div>`;
+  $('folder').querySelectorAll('.pic img').forEach(i=>{const k=keep[i.getAttribute('src')];if(k&&k!==i)i.replaceWith(k)});
   requestAnimationFrame(alignTall);
 }
 
+function selRow(f){return `<div class="selrow"><span><b>${picked.size}</b>枚選択中</span>${(()=>{const ao=picked.size&&[...picked].every(n=>item(f.id,n).owned);return `<button data-bk="tog" class="tog${ao?' on':''}" aria-pressed="${!!ao}"${picked.size?'':' disabled'}>${ao?'所持':'未所持'}</button>`})()}<button data-bk="mem" class="mb"${picked.size?'':' disabled'}>メンバー</button></div>`}
 function render(){
   const f=cur();
   if(location.hash&&!f&&folders.length&&store)history.replaceState(null,'',location.pathname+location.search);
@@ -385,7 +389,7 @@ $('selBtn').onclick=()=>{if(sel)return endSel();sel=true;$('selBtn').classList.a
 $('folder').addEventListener('load',e=>{if(e.target.tagName==='IMG')alignTall()},true);
 addEventListener('resize',()=>requestAnimationFrame(alignTall));
 $('folder').onclick=e=>{const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='mem')memSheet();else bulkToggle();return}const t=e.target.closest('[data-fi]');if(t){st.fi=t.dataset.fi;try{localStorage.setItem('stp-fi',st.fi)}catch(err){}render();return}const b=e.target.closest('[data-a]'),r=e.target.closest('.card'),f=cur();if(!b||!r||!f)return;const n=+r.dataset.n,a=b.dataset.a;
-  if(sel){picked.has(n)?picked.delete(n):picked.add(n);render();return}
+  if(sel){picked.has(n)?picked.delete(n):picked.add(n);r.classList.toggle('picked',picked.has(n));const sr=document.querySelector('.selrow');if(sr)sr.outerHTML=selRow(f);return}
   if(a==='open')itemSheet(f,n);
   if(a==='fav'){const it=item(f.id,n);store.saveItem({...it,fav:!it.fav});return}
   if(a==='toggle'){const it=item(f.id,n);store.saveItem({...it,owned:!it.owned})}};
