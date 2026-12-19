@@ -223,8 +223,9 @@ const MEM=['ジェシー','京本大我','松村北斗','髙地優吾','森本�
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=s=>s?s.split('-').map((x,i)=>i?+x:x).join('.'):'';
 let folders=[],items={},store=null,st={q:'',fi:(()=>{try{return localStorage.getItem('stp-fi')||'all'}catch(e){return'all'}})()},sel=false,picked=new Set();
-const iid=(f,n)=>f+'_'+n;
-const item=(f,n)=>items[iid(f,n)]||{id:iid(f,n),folder:f,no:n,owned:false,members:[]};
+const off=fid=>{const f=folders.find(x=>x.id===fid);return f?(f.start||1)-(f.org??(f.start||1)):0};
+const iid=(f,n)=>f+'_'+(n+off(f));
+const item=(f,n)=>items[iid(f,n)]||{id:iid(f,n),folder:f,no:n+off(f),owned:false,members:[]};
 const cur=()=>{const m=location.hash.match(/^#f-([a-z0-9]+)$/);return m&&folders.find(f=>f.id===m[1])};
 const stat=f=>{let o=0;for(let n=1;n<=f.total;n++)if(items[iid(f.id,n)]?.owned)o++;return{o}};
 
@@ -361,7 +362,7 @@ function folderSheet(f){
   v=>{if(v==='del'){delSheet(f);return false}
     const title=$('fT').value.trim(),total=Math.min(500,Math.max(1,parseInt($('fN').value)||0));
     if(!title||!parseInt($('fN').value)){$('fPv').textContent='タイトルと枚数を入れてください。';$('fPv').classList.add('err');return false}
-    const nf={...(f||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),added:Date.now()}),title,kind:$('fK').dataset.v,release:relV(),total,prefix:$('fP').value.trim(),start:parseInt($('fS').value,10)||0,pad:/^0\d/.test($('fS').value.trim())?$('fS').value.trim().length:0};
+    const nf={...(f||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),added:Date.now()}),org:f&&f.start?(f.org??f.start):(parseInt($('fS').value,10)||1),title,kind:$('fK').dataset.v,release:relV(),total,prefix:$('fP').value.trim(),start:parseInt($('fS').value,10)||0,pad:/^0\d/.test($('fS').value.trim())?$('fS').value.trim().length:0};
     store.saveFolder(nf);note('');if(!e)location.hash='f-'+nf.id},'fs');
   const pv=()=>{const p=$('fP').value.trim(),st=$('fS').value.trim(),n=parseInt($('fN').value)||0,tmp={prefix:p,start:parseInt(st,10)||0,pad:/^0\d/.test(st)?st.length:0};
     $('fPv').classList.remove('err');$('fPv').textContent='';};
