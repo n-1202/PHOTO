@@ -16,8 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#fff,#111);--ink:light-dark(#000,#f4f2f8);--mut:light-dark(#66646c,#a09ca8);--line:light-dark(#e6e3ec,#2e2c33);--soft:light-dark(#f7f5fc,#1c1a20);--ac:light-dark(#000,#f4f2f8);--on:light-dark(#fff,#000);--hi:#a58cc6;--en:'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
-:root,:root[data-theme=dark]{color-scheme:light}
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mut:#66646c;--line:#e6e3ec;--soft:#f7f5fc;--ac:#000;--on:#fff;--hi:#a58cc6;--en:'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif}
 html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
@@ -43,13 +42,14 @@ h1.in{font:700 17px/1.35 'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans 
 h1.in .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .back{display:inline-flex;align-items:center;gap:14px;font-size:14px;padding:0 8px 0 0;color:var(--ink);white-space:nowrap;margin-left:-4px}
 .btn{background:var(--ac);color:var(--on);border-radius:999px;padding:0 18px;font-weight:700;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer}
-.mor{background:light-dark(#efefef,#26262a);color:var(--ink)}
+.mor{background:#efefef;color:var(--ink)}
+#editBtn{background:#efefef;color:var(--ink);box-shadow:none}
 .plus{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;flex:none}
 .ob{min-height:36px;border:1.5px solid var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:0 13px;white-space:nowrap}
 .ob.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .ob.ic{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;background:var(--ac);color:var(--on);border:0}
 .sbar{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:10px}
-.sbar select,.sbar input{border:0;background:light-dark(#efefef,#26262a);border-radius:12px;min-height:40px;height:40px;font-size:16px;width:100%}
+.sbar select,.sbar input{border:0;background:#efefef;border-radius:12px;min-height:40px;height:40px;font-size:16px;width:100%}
 .ysel{position:relative}
 .ysel select{appearance:none;-webkit-appearance:none;padding:0 34px 0 14px;color:transparent}
 .ysel .yl{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:400;pointer-events:none;color:var(--ink)}
@@ -57,14 +57,15 @@ h1.in .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;ov
 .kw{position:relative}
 .kw svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none}
 .kw input{padding:0 12px 0 40px}
-.kw input::placeholder{color:light-dark(#aaa,#777);font-size:14px}
+.kw input::placeholder{color:#aaa;font-size:14px}
 </style>
 <header>
   <div class="bar">
     <button class="back hide" id="back" aria-label="一覧に戻る"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>戻る</span></button>
     <h1 id="ttl"><span class="lg"><i>P</i>HOTO</span></h1>
     <button class="ob ic hide" id="selBtn" aria-label="選択" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="ob ic hide" id="editBtn" aria-label="編集"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></button>
+    <button class="ob ic hide" id="editBtn" aria-label="メニュー"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button>
+    
     <button class="btn plus" id="addBtn" aria-label="追加"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <button class="btn plus mor" id="moreBtn" aria-label="バックアップ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button>
   </div>
@@ -91,13 +92,13 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .selrow{display:flex;align-items:center;gap:8px;min-height:34px;position:sticky;top:var(--hh,62px);z-index:4;background:var(--bg);padding:8px 0;margin:-8px 0;box-shadow:16px 0 var(--bg),-16px 0 var(--bg)}
 .selrow span{flex:1;font-size:14px;font-weight:600;white-space:nowrap}
 .selrow span b{font:700 18px var(--en);margin-right:2px}
-.selrow button{min-height:34px;padding:0 14px;border-radius:999px;background:var(--ac);color:var(--on);font-size:12px;font-weight:700;white-space:nowrap}
+.selrow button{min-height:34px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .selrow button:disabled{opacity:.35}
 .selrow .tog{min-width:104px;background:var(--bg);color:var(--ink);box-shadow:0 3px 12px #00000019;font-weight:700}
 .selrow .tog.on{background:var(--ac);color:var(--on);font-weight:700}
 .selrow .mb{background:var(--bg);color:var(--ink);box-shadow:0 3px 12px #00000019}
-.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:light-dark(#ececec,#2a2a2e);border-radius:999px}
-.tabs button{border-radius:999px;padding:0 6px;min-height:34px;font-size:12px;font-weight:700;color:light-dark(#999,#888);white-space:nowrap}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#ececec;border-radius:999px}
+.tabs button{border-radius:999px;padding:0 6px;min-height:34px;font-size:12px;font-weight:700;color:#999;white-space:nowrap}
 .tabs button.on{background:var(--ac);color:var(--on)}
 .res{font-size:13px;margin:12px 0 6px}
 .res b{font-family:var(--en)}
@@ -119,11 +120,21 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .nl{display:grid;gap:4px}
 .nl .cap{white-space:nowrap;-webkit-line-clamp:1;letter-spacing:.02em;font-size:12px;font-weight:400}
 .act{display:grid;grid-template-columns:minmax(0,1fr) 33px;gap:10px;margin-top:6px}
-.lab{min-height:33px;padding:0 8px;border-radius:999px;border:0;background:var(--bg);box-shadow:0 3px 12px #00000019;color:light-dark(#999,#888);font-size:12px;font-weight:400;letter-spacing:.02em;white-space:nowrap;position:relative}
+.lab{min-height:33px;padding:0 8px;border-radius:999px;border:0;background:var(--bg);box-shadow:0 3px 12px #00000019;color:#999;font-size:12px;font-weight:400;letter-spacing:.02em;white-space:nowrap;position:relative}
 .lab.on{background:var(--ac);color:var(--on)}
 .act .hrt{min-height:33px;width:33px;border-radius:50%;background:var(--bg);padding:0}
 .hrt{color:#f2a3ba;display:grid;place-items:center;box-shadow:0 4px 12px #f4a9bf40!important}
 .hrt.on{color:#ef7a9c}
+.sma{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+.sma th{font-size:13px;color:var(--mut);font-weight:600;padding:0 0 8px;text-align:center;width:52px}.sma th:first-child{width:auto}
+.sma td{padding:14px 0;border-top:1.5px solid var(--line);text-align:center;font:600 15px var(--en);white-space:nowrap;width:52px}
+.sma td:first-child{width:auto;text-align:left;font:700 14px var(--en);white-space:normal;padding-right:4px;line-height:1.45;overflow-wrap:anywhere}
+.sma td small{color:var(--mut);font-weight:500;font-size:11px}
+.sma tr[data-f]{cursor:pointer}
+.sma tr.tot td{background:#f4f4f4;border:0}.sma tr.tot td:first-child{border-radius:12px 0 0 12px;padding-left:12px;font-weight:700}.sma tr.tot td:last-child{border-radius:0 12px 12px 0}
+.sma .sd{display:block;font:600 13px var(--en);color:var(--mut);letter-spacing:.03em;margin-bottom:3px}
+.sma .br{display:block;width:32px;height:4px;border-radius:9px;background:#ececec;margin:6px auto 0;overflow:hidden}.sma .br>i{display:block;height:100%;background:#a58cc6;border-radius:9px}
+.sm-u{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:right}
 .empty{text-align:center;padding:60px 16px;color:var(--mut)}
 .empty strong{display:block;color:var(--ink);font-size:21px;margin-bottom:6px}
 </style>
@@ -138,6 +149,7 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
   <div id="home"></div>
   <input type="file" id="bkFile" accept="application/json,.json" hidden>
   <div id="folder" class="hide"></div>
+  <div id="summary" class="hide"></div>
 </main>
 
 
@@ -157,11 +169,11 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .sheet.fs{border:0;gap:16px;padding-top:12px;box-shadow:0 -6px 30px #0002}
 .sheet.fs::before{content:'';justify-self:center;width:40px;height:5px;border-radius:3px;background:var(--line)}
 .sheet.fs .fs-l{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
-.sheet.fs input{border:0;background:light-dark(#f2f2f2,#26262a);border-radius:12px;min-height:46px;font-size:16px;padding:0 14px;color:var(--ink);-webkit-appearance:none;appearance:none}
-.sheet.fs input::placeholder{color:light-dark(#b5b5b5,#666)}
+.sheet.fs input{border:0;background:#f2f2f2;border-radius:12px;min-height:46px;font-size:16px;padding:0 14px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sheet.fs input::placeholder{color:#b5b5b5}
 .fs-date{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .fs-sel{position:relative;display:block}
-.sheet.fs select{width:100%;border:0;background:light-dark(#f2f2f2,#26262a);border-radius:12px;min-height:46px;font-size:16px;padding:0 28px 0 14px;color:var(--ink);-webkit-appearance:none;appearance:none;font-family:inherit}
+.sheet.fs select{width:100%;border:0;background:#f2f2f2;border-radius:12px;min-height:46px;font-size:16px;padding:0 28px 0 14px;color:var(--ink);-webkit-appearance:none;appearance:none;font-family:inherit}
 .fs-sel::after{content:'';position:absolute;right:12px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:7px solid var(--mut);border-bottom:0;pointer-events:none}
 .ds-h{font:700 18px var(--en)!important;margin-top:4px!important}
 .ds-p{font-size:14px!important;line-height:1.6;margin-top:-6px!important}
@@ -169,28 +181,28 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .ds-c{min-height:44px;font-size:15px;font-weight:600;color:var(--mut);margin-top:-8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .sheet .tiles>*{cursor:pointer;background:var(--bg);box-shadow:0 4px 14px #0000001c;border-radius:16px;padding:18px 4px 14px;display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)}
-.tiles>* span{width:48px;height:48px;border-radius:50%;background:light-dark(#f4f4f4,#26262a);display:grid;place-items:center}
+.tiles>* span{width:48px;height:48px;border-radius:50%;background:#f4f4f4;display:grid;place-items:center}
 .tiles .red{color:#d92d20}
-.tiles .red span{background:light-dark(#fdecea,#3a1f1d)}
+.tiles .red span{background:#fdecea}
 .is-h{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 .is-h b{font:600 18px var(--en)}
 .is-nv{display:flex;gap:8px}
-.is-nv button{width:36px;min-height:36px;border-radius:50%;background:light-dark(#efefef,#26262a);display:grid;place-items:center;padding:0}
+.is-nv button{width:36px;min-height:36px;border-radius:50%;background:#efefef;display:grid;place-items:center;padding:0}
 .is-nv button:disabled{opacity:.3}
 .is-pic{background:none;height:min(46vh,340px);display:flex;align-items:center;justify-content:center;padding:4px 0;overflow:hidden}
 .is-pic img{max-width:100%;max-height:calc(min(46vh,340px) - 32px);display:block;box-shadow:0 6px 14px #0000002a}
 .is-pic span{height:80%;aspect-ratio:89/127;background:var(--bg);display:grid;place-content:center;font:700 13px var(--en);color:#999}
 .is-mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.is-mem button{min-height:36px;border-radius:999px;background:light-dark(#f1f1f1,#26262a);font-size:13px;font-weight:500;color:light-dark(#999,#777);white-space:nowrap;padding:0 4px}
+.is-mem button{min-height:36px;border-radius:999px;background:#f1f1f1;font-size:13px;font-weight:500;color:#999;white-space:nowrap;padding:0 4px}
 .is-mem button.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:600}
 .is-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:10px;align-items:center}
-.sheet .is-img{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:light-dark(#555,#bbb);display:grid;place-items:center;cursor:pointer;margin:0}
-.is-own{min-height:46px;border-radius:999px;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:light-dark(#999,#888);font-size:14px;font-weight:600;letter-spacing:.02em}
+.sheet .is-img{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:#555;display:grid;place-items:center;cursor:pointer;margin:0}
+.is-own{min-height:46px;border-radius:999px;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:#999;font-size:14px;font-weight:600;letter-spacing:.02em}
 .is-own.on{background:var(--ac);color:var(--on)}
 .is-fav{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 12px #f4a9bf40;color:#f2a3ba;display:grid;place-items:center;padding:0}
 .is-fav.on{color:#ef7a9c}
 .fs-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.fs-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#efefef,#26262a);border-radius:999px;padding:3px}
+.fs-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#efefef;border-radius:999px;padding:3px}
 .fs-seg button{min-height:38px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
 .fs-seg button.on{background:var(--ac);color:var(--on)}
 .fs-pv{font:500 13px var(--en)!important;color:var(--mut);margin:-6px 0 0!important}
@@ -264,7 +276,7 @@ function renderHome(){
       (pages>1?`<div class="pgn">${pg.map(i=>i==='…'?'<span>…</span>':`<button data-pg="${i}" class="${i===st.pg?'on':''}">${i}</button>`).join('')}</div>`:''):'<p class="empty">該当するものはありません</p>');
 }
 
-/* ---------- フォルダ内 ---------- */
+/* ---------- シリーズ ---------- */
 const preL=p=>p?(/[-‐−–－ー_\s]$/.test(p)?p:p+'-'):'';
 const noL=(f,n)=>f.start||f.prefix?`${preL(f.prefix)}${String((f.start||1)+n-1).padStart(f.pad||0,'0')}`:String(n);
 function alignTall(){
@@ -308,12 +320,25 @@ function renderFolder(f){
 function selRow(f){return `<div class="selrow"><span><b>${picked.size}</b>枚選択中</span>${(()=>{const ao=picked.size&&[...picked].every(n=>item(f.id,n).owned);return `<button data-bk="tog" class="tog${ao?' on':''}" aria-pressed="${!!ao}"${picked.size?'':' disabled'}>${ao?'所持':'未所持'}</button>`})()}<button data-bk="mem" class="mb"${picked.size?'':' disabled'}>メンバー</button></div>`}
 const setHH=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
 addEventListener('resize',setHH);
+const CATS=[['all','集合'],['mix','混合'],['solo','個人']];
+const catOf=it=>{const m=it.members||[];if(m.length>=MEM.length)return'all';if(m.length>=2)return'mix';if(m.length===1)return m[0]==='田中樹'?'solo':null;return'none'};
+function sumOf(f){const r={all:[0,0],mix:[0,0],solo:[0,0],none:0};for(let n=1;n<=f.total;n++){const it=item(f.id,n),c=catOf(it);if(c==='none')r.none++;else if(c){r[c][1]++;if(it.owned)r[c][0]++}}return r}
+function renderSum(){
+  const fs=folders.filter(f=>!st.y||(f.release||'').startsWith(st.y)).sort((a,b)=>(b.release||'').localeCompare(a.release||'')||b.added-a.added);
+  const tot={all:[0,0],mix:[0,0],solo:[0,0],none:0},rows=fs.map(f=>{const r=sumOf(f);CATS.forEach(([k])=>{tot[k][0]+=r[k][0];tot[k][1]+=r[k][1]});tot.none+=r.none;return[f,r]});
+  const c=r=>CATS.map(([k])=>{const p=r[k][1]?Math.round(r[k][0]/r[k][1]*100):0;return`<td>${r[k][0]}<small> / ${r[k][1]}</small><i class="br"><i style="width:${p}%"></i></i></td>`}).join('');
+  $('summary').innerHTML=`<table class="sma"><tr><th></th>${CATS.map(([k,l])=>`<th>${l}</th>`).join('')}</tr>
+    <tr class="tot"><td>合計</td>${c(tot)}</tr>
+    ${rows.map(([f,r])=>`<tr data-f="${f.id}"><td><span class="sd">${f.release?fmt(f.release):''}</span>${esc(f.title)}</td>${c(r)}</tr>`).join('')}</table>
+    ${tot.none?`<p class="sm-u">メンバー未設定：${tot.none}枚</p>`:''}
+    ${rows.length?'':'<p class="empty">写真がありません。</p>'}`}
 function render(){requestAnimationFrame(setHH);
   const f=cur();
-  if(location.hash&&!f&&folders.length&&store)history.replaceState(null,'',location.pathname+location.search);
-  $('home').classList.toggle('hide',!!f);$('folder').classList.toggle('hide',!f);$('homeTools').classList.toggle('hide',!!f||!folders.length);
-  $('back').classList.toggle('hide',!f);$('selBtn').classList.toggle('hide',!f);$('editBtn').classList.toggle('hide',!f);$('addBtn').classList.toggle('hide',!!f);$('moreBtn').classList.toggle('hide',!!f);
-  if(f)renderFolder(f);else{$('ttl').className='';$('ttl').innerHTML='<span class="lg"><i>P</i>HOTO</span>';renderHome()}
+  const sm=!f&&location.hash==='#sum';
+  if(location.hash&&!f&&!sm&&folders.length&&store)history.replaceState(null,'',location.pathname+location.search);
+  $('home').classList.toggle('hide',!!f||sm);$('folder').classList.toggle('hide',!f);$('summary').classList.toggle('hide',!sm);$('homeTools').classList.toggle('hide',!!f||sm||!folders.length);
+  $('back').classList.toggle('hide',!f&&!sm);$('selBtn').classList.toggle('hide',!f);$('editBtn').classList.toggle('hide',!f);$('addBtn').classList.toggle('hide',!!f||sm);$('moreBtn').classList.toggle('hide',!!f||sm);
+  if(f)renderFolder(f);else if(sm){$('ttl').className='';$('ttl').innerHTML='';renderSum()}else{$('ttl').className='';$('ttl').innerHTML='<span class="lg"><i>P</i>HOTO</span>';renderHome()}
   if(openNo&&f&&!$('dim').classList.contains('hide'))itemSheet(f,openNo,true);
 }
 
@@ -383,6 +408,7 @@ function endSel(){sel=false;picked.clear();$('selBtn').classList.remove('on');$(
 $('addBtn').onclick=()=>folderSheet(null);
 $('editBtn').onclick=()=>{const f=cur();if(f)menuSheet(f)};
 $('back').onclick=()=>{endSel();location.hash=''};
+$('summary').onclick=e=>{const b=e.target.closest('[data-f]');if(b)location.hash='f-'+b.dataset.f};
 addEventListener('hashchange',()=>{sel=false;picked.clear();closeSheet();scrollTo(0,0);render()});
 $('q').oninput=e=>{st.q=e.target.value;st.pg=1;render()};
 $('yr').onchange=e=>{st.y=e.target.value;st.pg=1;render()};
@@ -422,11 +448,12 @@ async function saveBackup(){
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
     const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
   }catch(e){note('バックアップを作れませんでした。')}}
-$('moreBtn').onclick=()=>sheet(`<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <button value="save"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>バックアップを保存</button>
+$('moreBtn').onclick=()=>sheet(`<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <button value="sum"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>まとめ</button>
+      <button value="save"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>保存</button>
       <label for="bkFile" class="tl"><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>読み込む</label>
     </div>
-    <button value="cancel" class="ds-c">やめる</button>`,v=>{if(v==='save')saveBackup();},'fs');
+    <button value="cancel" class="ds-c">やめる</button>`,v=>{if(v==='save')saveBackup();if(v==='sum')location.hash='sum';},'fs');
 $('bkFile').onchange=async e=>{closeSheet();const file=e.target.files[0];e.target.value='';if(!file)return;
   try{const d=JSON.parse(await file.text());if(d.app!=='stphoto'||!Array.isArray(d.folders))throw 0;
     if(!confirm('バックアップを読み込みます。いまこの端末にある内容は、バックアップの内容に置き換わります。よろしいですか？'))return;
