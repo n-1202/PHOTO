@@ -88,7 +88,7 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .frow .res{margin:0}
 .frel{margin:0;font:700 14px var(--en);color:var(--mut);letter-spacing:.03em}
 .ftitle{margin:14px 0 14px;font-size:21px;font-weight:700;line-height:1.4;letter-spacing:.03em;overflow-wrap:anywhere}
-.selrow{display:flex;align-items:center;gap:8px;min-height:34px}
+.selrow{display:flex;align-items:center;gap:8px;min-height:34px;position:sticky;top:var(--hh,62px);z-index:4;background:var(--bg);padding:8px 0;margin:-8px 0;box-shadow:16px 0 var(--bg),-16px 0 var(--bg)}
 .selrow span{flex:1;font-size:14px;font-weight:600;white-space:nowrap}
 .selrow span b{font:700 18px var(--en);margin-right:2px}
 .selrow button{min-height:34px;padding:0 14px;border-radius:999px;background:var(--ac);color:var(--on);font-size:12px;font-weight:700;white-space:nowrap}
@@ -306,7 +306,9 @@ function renderFolder(f){
 }
 
 function selRow(f){return `<div class="selrow"><span><b>${picked.size}</b>枚選択中</span>${(()=>{const ao=picked.size&&[...picked].every(n=>item(f.id,n).owned);return `<button data-bk="tog" class="tog${ao?' on':''}" aria-pressed="${!!ao}"${picked.size?'':' disabled'}>${ao?'所持':'未所持'}</button>`})()}<button data-bk="mem" class="mb"${picked.size?'':' disabled'}>メンバー</button></div>`}
-function render(){
+const setHH=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
+addEventListener('resize',setHH);
+function render(){requestAnimationFrame(setHH);
   const f=cur();
   if(location.hash&&!f&&folders.length&&store)history.replaceState(null,'',location.pathname+location.search);
   $('home').classList.toggle('hide',!!f);$('folder').classList.toggle('hide',!f);$('homeTools').classList.toggle('hide',!!f||!folders.length);
