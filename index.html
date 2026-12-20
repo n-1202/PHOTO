@@ -431,7 +431,7 @@ function memSheet(){const f=cur();if(!f||!picked.size)return;const ns=[...picked
 function bulkToggle(){const f=cur();if(!f||!picked.size)return;const own=![...picked].every(n=>item(f.id,n).owned);picked.forEach(n=>{const it=item(f.id,n);if(!!it.owned!==own)store.saveItem({...it,owned:own})});render()}
 $('oneFile').onchange=async e=>{const file=e.target.files[0],f=cur(),n=openNo;e.target.value='';if(!file||!f||!n)return;
   try{const [full,thumb]=await prep(file);await store.setImg({...item(f.id,n)},full,thumb)}catch(err){note('画像を読み込めませんでした。')}};
-$('manyFile').onchange=async e=>{closeSheet();const files=[...e.target.files],f=cur();e.target.value='';if(!files.length||!f)return;
+$('manyFile').onchange=async e=>{closeSheet();const files=[...e.target.files].sort((a,b)=>(a.lastModified-b.lastModified)||a.name.localeCompare(b.name,undefined,{numeric:true})),f=cur();e.target.value='';if(!files.length||!f)return;
   const free=[];for(let n=1;n<=f.total;n++)if(!item(f.id,n).thumb)free.push(n);
   let i=0;for(const file of files.slice(0,free.length)){note(`画像を追加中 ${i+1} / ${Math.min(files.length,free.length)}…`);
     try{const [full,thumb]=await prep(file);await store.setImg({...item(f.id,free[i])},full,thumb)}catch(err){}i++}
