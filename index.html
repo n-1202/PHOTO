@@ -135,6 +135,10 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .sma .sd{display:block;font:600 13px var(--en);color:var(--mut);letter-spacing:.03em;margin-bottom:3px}
 .sma .br{display:block;width:32px;height:4px;border-radius:9px;background:#ececec;margin:6px auto 0;overflow:hidden}.sma .br>i{display:block;height:100%;background:#a58cc6;border-radius:9px}
 .sm-u{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:right}
+.mcs{display:flex;justify-content:space-between;padding:2px 2px}
+.mc{display:grid;place-items:center;min-height:44px;padding:0;background:none;width:44px}
+.mc i{display:block;width:34px;height:34px;border-radius:50%;background:var(--c);opacity:.22}
+.mc.on i{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
 .empty{text-align:center;padding:60px 16px;color:var(--mut)}
 .empty strong{display:block;color:var(--ink);font-size:21px;margin-bottom:6px}
 </style>
@@ -192,9 +196,6 @@ main{max-width:900px;margin:auto;padding:6px 16px 130px}
 .is-pic{background:none;height:min(46vh,340px);display:flex;align-items:center;justify-content:center;padding:4px 0;overflow:hidden}
 .is-pic img{max-width:100%;max-height:calc(min(46vh,340px) - 32px);display:block;box-shadow:0 6px 14px #0000002a}
 .is-pic span{height:80%;aspect-ratio:89/127;background:var(--bg);display:grid;place-content:center;font:700 13px var(--en);color:#999}
-.is-mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.is-mem button{min-height:36px;border-radius:999px;background:#f1f1f1;font-size:13px;font-weight:500;color:#999;white-space:nowrap;padding:0 4px}
-.is-mem button.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ac);font-weight:600}
 .is-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:10px;align-items:center}
 .sheet .is-img{width:46px;min-height:46px;border-radius:50%;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:#555;display:grid;place-items:center;cursor:pointer;margin:0}
 .is-own{min-height:46px;border-radius:999px;background:var(--bg);box-shadow:0 4px 14px #0000001c;color:#999;font-size:14px;font-weight:600;letter-spacing:.02em}
@@ -220,6 +221,9 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KINDS=[['写真','#dce9f2'],['ミニフォト','#e3dcf2'],['ましかくフォト','#f8dbe6']];
 const MEM=['ジェシー','京本大我','松村北斗','髙地優吾','森本慎太郎','田中樹'];
+const CH=[...MEM,'その他'];
+const MC={'ジェシー':'#e60033','京本大我':'#f27bb0','松村北斗':'#222','髙地優吾':'#f5c400','森本慎太郎':'#1fa34a','田中樹':'#1e6fd9','その他':'#b5b5b5'};
+const mcBtn=(m,on)=>`<button type="button" data-m="${m}" class="mc${on?' on':''}" style="--c:${MC[m]}" aria-label="${m}" aria-pressed="${!!on}"><i></i></button>`;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=s=>s?s.split('-').map((x,i)=>i?+x:x).join('.'):'';
 let folders=[],items={},store=null,st={q:'',fi:(()=>{try{return localStorage.getItem('stp-fi')||'all'}catch(e){return'all'}})()},sel=false,picked=new Set();
@@ -322,8 +326,8 @@ function selRow(f){return `<div class="selrow"><span><b>${picked.size}</b>枚選
 const setHH=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
 addEventListener('resize',setHH);
 const CATS=[['all','集合'],['mix','混合'],['solo','個人']];
-const catOf=it=>{const m=it.members||[];if(m.length>=MEM.length)return'all';if(m.length>=2)return'mix';if(m.length===1)return m[0]==='田中樹'?'solo':null;return'none'};
-function sumOf(f){const r={all:[0,0],mix:[0,0],solo:[0,0],none:0};for(let n=1;n<=f.total;n++){const it=item(f.id,n),c=catOf(it);if(c==='none')r.none++;else if(c){r[c][1]++;if(it.owned)r[c][0]++}}return r}
+const catOf=it=>{const a=it.members||[],m=a.filter(x=>MEM.includes(x)),n=m.length+(a.includes('その他')?1:0);if(m.length>=MEM.length&&n===MEM.length)return'all';if(m.length&&n>=2)return'mix';if(m.length===1)return m[0]==='田中樹'?'solo':null;return a.length?null:'none'};
+function sumOf(f){const r={all:[0,0],mix:[0,0],solo:[0,0],none:0};for(let n=1;n<=f.total;n++){const it=item(f.id,n),c=catOf(it);if(c==='none'){if(it.thumb||it.fullId||it.localImg)r.none++}else if(c){r[c][1]++;if(it.owned)r[c][0]++}}return r}
 function renderSum(){
   const fs=folders.filter(f=>!st.y||(f.release||'').startsWith(st.y)).sort((a,b)=>(b.release||'').localeCompare(a.release||'')||b.added-a.added);
   const tot={all:[0,0],mix:[0,0],solo:[0,0],none:0},rows=fs.map(f=>{const r=sumOf(f);CATS.forEach(([k])=>{tot[k][0]+=r[k][0];tot[k][1]+=r[k][1]});tot.none+=r.none;return[f,r]});
@@ -386,11 +390,11 @@ function itemSheet(f,n,keep){
   sheet(`<div class="is-h"><b>【No.${esc(noL(f,n))}】</b><span class="is-nv"><button type="button" id="iPrev" aria-label="前のNo."${n<=1?' disabled':''}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="iNext" aria-label="次のNo."${n>=f.total?' disabled':''}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
     <div class="is-pic">${it.full?`<img src="${esc(it.full)}" alt="">`:`<span>No.${esc(noL(f,n))}</span>`}</div>
     <div class="is-row"><button type="button" id="iOwn" class="is-own${it.owned?' on':''}" aria-pressed="${!!it.owned}">${it.owned?'所持':'未所持'}</button><button type="button" id="iFav" class="is-fav${it.fav?' on':''}" aria-label="お気に入り" aria-pressed="${!!it.fav}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.6 7.1 4.6c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3 4.3 6.3-1.6 4.8-9.2 9.4-9.2 9.4z" fill="${it.fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button><label class="is-img" for="oneFile" aria-label="${it.full?'画像を変える':'画像を追加'}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></label></div>
-    <div class="fs-l"><div class="is-mem" id="iMem">${MEM.map(m=>`<button type="button" data-m="${m}" class="${it.members.includes(m)?'on':''}">${m}</button>`).join('')}</div></div>
+    <div class="fs-l"><div class="mcs" id="iMem">${CH.map(m=>mcBtn(m,it.members.includes(m))).join('')}</div></div>
     <button value="cancel" class="ds-c">閉じる</button>`,()=>{},'fs');
   $('iOwn').onclick=()=>save({owned:!it.owned});
   $('iFav').onclick=()=>save({fav:!it.fav});
-  $('iMem').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m)return;save({members:it.members.includes(m)?it.members.filter(x=>x!==m):MEM.filter(x=>x===m||it.members.includes(x))})};
+  $('iMem').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m)return;save({members:it.members.includes(m)?it.members.filter(x=>x!==m):CH.filter(x=>x===m||it.members.includes(x))})};
   $('iPrev').onclick=()=>n>1&&itemSheet(f,n-1);$('iNext').onclick=()=>n<f.total&&itemSheet(f,n+1);
 }
 function menuSheet(f){
@@ -423,11 +427,11 @@ $('folder').onclick=e=>{const bk=e.target.closest('[data-bk]');if(bk){if(bk.data
   if(a==='fav'){const it=item(f.id,n);store.saveItem({...it,fav:!it.fav});return}
   if(a==='toggle'){const it=item(f.id,n);store.saveItem({...it,owned:!it.owned})}};
 function memSheet(){const f=cur();if(!f||!picked.size)return;const ns=[...picked];
-  const on=new Set(MEM.filter(m=>ns.every(n=>item(f.id,n).members.includes(m))));
-  sheet(`<div class="is-mem" id="bmMem" style="margin-top:6px">${MEM.map(m=>`<button type="button" data-m="${m}" class="${on.has(m)?'on':''}">${m}</button>`).join('')}</div>
+  const on=new Set(CH.filter(m=>ns.every(n=>item(f.id,n).members.includes(m))));
+  sheet(`<div class="mcs" id="bmMem" style="margin:10px 0 4px">${CH.map(m=>mcBtn(m,on.has(m))).join('')}</div>
     <button class="fs-go">変更</button><button value="cancel" class="ds-c">やめる</button>`,()=>{
-    const init=new Set(MEM.filter(m=>ns.every(n=>item(f.id,n).members.includes(m))));ns.forEach(n=>{const it=item(f.id,n);const ms=MEM.filter(m=>on.has(m)||(!init.has(m)&&it.members.includes(m)));if(ms.join()!==it.members.join())store.saveItem({...it,members:ms})});closeSheet();endSel();return false},'fs');
-  $('bmMem').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;on.has(m)?on.delete(m):on.add(m);b.classList.toggle('on',on.has(m))}}
+    const init=new Set(CH.filter(m=>ns.every(n=>item(f.id,n).members.includes(m))));ns.forEach(n=>{const it=item(f.id,n);const ms=CH.filter(m=>on.has(m)||(!init.has(m)&&it.members.includes(m)));if(ms.join()!==it.members.join())store.saveItem({...it,members:ms})});closeSheet();endSel();return false},'fs');
+  $('bmMem').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;on.has(m)?on.delete(m):on.add(m);b.classList.toggle('on',on.has(m));b.setAttribute('aria-pressed',on.has(m))}}
 function bulkToggle(){const f=cur();if(!f||!picked.size)return;const own=![...picked].every(n=>item(f.id,n).owned);picked.forEach(n=>{const it=item(f.id,n);if(!!it.owned!==own)store.saveItem({...it,owned:own})});render()}
 $('oneFile').onchange=async e=>{const file=e.target.files[0],f=cur(),n=openNo;e.target.value='';if(!file||!f||!n)return;
   try{const [full,thumb]=await prep(file);await store.setImg({...item(f.id,n)},full,thumb)}catch(err){note('画像を読み込めませんでした。')}};
